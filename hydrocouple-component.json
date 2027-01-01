@@ -1,0 +1,26 @@
+{
+  "schema": "hydrocouple.component/1",
+  "id": "org.hydrocouple.components.timeseriesprovider",
+  "caption": "Time Series from Files",
+  "description": "Reads time series from CSV, CE-QUAL-W2, SWMM and NetCDF files, on a UGRID mesh or not, and hands them to other components a time step at a time, one value per element.",
+  "version": "0",
+  "vendor": "HydroCouple",
+  "license": "MIT",
+  "url": "https://github.com/HydroCouple/TimeSeriesProviderComponent",
+  "parts": [
+    {
+      "kind": "model-component",
+      "compatibility": {
+        "hydrocoupleSdk": "2.0.0-beta.2",
+        "hydrocoupleInterface": "2.0.0-beta.1"
+      },
+      "exchange": {
+        "outputs": [
+          {
+            "quantity": "time_series"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this component, please cite the version you used as below."
+type: software
+title: "TimeSeriesProviderComponent"
+abstract: >-
+  TimeSeriesProviderComponent is a HydroCouple component that reads time series
+  from CSV, CE-QUAL-W2, SWMM and NetCDF files, on a UGRID mesh or not, and hands
+  them to other model components a time step at a time, one value per element.
+authors:
+  - family-names: Buahin
+    given-names: Caleb
+    orcid: "https://orcid.org/0000-0002-9859-2264"
+version: "0.1.0-beta.1"
+date-released: 2027-01-01
+license: MIT
+repository-code: "https://github.com/HydroCouple/TimeSeriesProviderComponent"
+keywords:
+  - "HydroCouple"
+  - "time series"
+  - "NetCDF"
+  - "UGRID"
+  - "CF conventions"
+  - "model coupling"
+  - "boundary conditions"

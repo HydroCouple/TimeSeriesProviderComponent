@@ -1,0 +1,10 @@
+# The releases this component is built and tested with.
+#
+# hydrocouplesdk is the HydroCoupleSDK library with its headers. Programs and
+# components that share a process must all use this release of it.
+# CMakeLists.txt names the same release and stops a build with another.
+hydrocouplesdk==2.0.0b2
+# hydrocouple is the Python host that loads the finished component in the tests.
+hydrocouple==2.0.0b1
+cmake==4.5.2
+ninja==1.13.2

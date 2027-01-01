@@ -1,0 +1,8 @@
+# Keeps the GitHub actions current. The releases in requirements.txt are changed by
+# hand, in step with the other HydroCouple components.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

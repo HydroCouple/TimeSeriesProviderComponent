@@ -1,0 +1,9 @@
+TimeSeriesProviderComponent
+Copyright (c) 2026 Caleb Buahin
+
+TimeSeriesProviderComponent is distributed under the MIT License, see LICENSE.
+
+The release files also carry the HydroCoupleSDK library (MIT License,
+Copyright (c) 2014-2026 Caleb Buahin). That library contains GDAL, PROJ, NetCDF,
+HDF5, SQLite, yaml-cpp and the libraries they need. Each keeps its own license;
+the texts are in the folder licenses/ of every release file.

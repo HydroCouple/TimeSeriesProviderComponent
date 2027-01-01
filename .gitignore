@@ -1,0 +1,12 @@
+build*/
+install/
+dist/
+.venv/
+__pycache__/
+plans/
+verification/
+tests/output/
+docs/html/
+.DS_Store
+.vscode/
+*.log
