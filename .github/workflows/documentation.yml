@@ -90,7 +90,7 @@ jobs:
       - name: Unpack the manual
         run: mkdir site && tar -xzf doxygen-docs.tar.gz -C site
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
