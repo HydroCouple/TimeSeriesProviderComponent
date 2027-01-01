@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something does not work as the README says
+about: Something does not work as the documentation says
 labels: bug
 ---
 

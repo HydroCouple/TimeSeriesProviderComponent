@@ -3,9 +3,10 @@
 A release is a tag on `main`. GitHub then builds, tests and packs the component on
 every system and makes the release.
 
-1. Set the version in `CMakeLists.txt` (number and suffix) and `CITATION.cff` (with
-   the date). Give the entries under `[Unreleased]` in `CHANGELOG.md` the version and
-   the date. That section becomes the text of the release.
+1. Set the version in `CMakeLists.txt` (number and suffix), `CITATION.cff` (with the
+   date), `docs/Doxyfile`, `docs/pages/index.md` and `README.md`. Give the entries
+   under `[Unreleased]` in `CHANGELOG.md` the version and the date. That section
+   becomes the text of the release.
 2. Check the pinned releases in `requirements.txt`. `CMakeLists.txt` names the same
    HydroCoupleSDK release. A host and all its components must use one SDK release, so
    change it in step with the other HydroCouple components.

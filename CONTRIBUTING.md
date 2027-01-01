@@ -44,7 +44,7 @@ releases. Changing one is a change of its own, with its reason in the pull reque
 
 ## Build and test
 
-See *Build* in the [README](README.md). Before you open a pull request:
+See [Building from source](docs/pages/building.md). Before you open a pull request:
 
 ```sh
 cmake --build build

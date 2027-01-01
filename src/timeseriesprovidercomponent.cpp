@@ -47,6 +47,10 @@ using namespace HydroCouple;
 using namespace HydroCouple::SDK;
 using namespace timeseriesprovider;
 
+/*!
+ * \brief The component and its parts. They are in an unnamed namespace because
+ *        the library exports nothing but the entry points a host asks for.
+ */
 namespace {
 
 using HydroCouple::Spatial::MeshLocation;
@@ -390,7 +394,7 @@ class TimeSeriesProviderComponent
      * | `source` | empty | The files, one or more; relative names start from the component's reference directory |
      * | `source_format` | auto | `csv`, `w2` (CE-QUAL-W2), `swmm` or `netcdf`; `auto` goes by the ending: .csv and .txt, .npt, .dat, .nc |
      * | `columns` | quantities | What the columns of a table are: `quantities`, or the `elements` of one quantity |
-     * | `fields` | empty | What to hand out: a row each with the output's ID, the name in the file (the same when empty; `file:name` where two files share it), the unit of the output, and a factor and a number to add, as value x factor + number |
+     * | `fields` | empty | What to hand out: a row each with the output's ID, the name in the file (the same when empty; with the file's name and a colon before it where two files share it), the unit of the output, and a factor and a number to add, as value x factor + number |
      * | `day_one` | empty | The date that the day number 1 stands for in a table that counts days; for CE-QUAL-W2 the first of January of its first year |
      * | `time_shift` | 0 | Seconds added to the files' times, such as 3600 when the file's clock is an hour behind the model's |
      * | `missing_value` | none | A number that stands for a missing value, such as -9999 |
@@ -780,7 +784,7 @@ class TimeSeriesProviderComponent
         return !m_series.empty();
     }
 
-    //! Finds a field by its name, or by `file:name`.
+    //! Finds a field by its name, or by the file's name, a colon and its name.
     bool find(const std::string &name, Series &series,
               std::string &message) const
     {

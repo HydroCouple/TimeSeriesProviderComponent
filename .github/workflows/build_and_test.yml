@@ -62,6 +62,11 @@ jobs:
           python tools/package.py pack build/stage dist
           python tools/package.py check dist/*.zip
 
+      - name: Run the example of the documentation
+        run: |
+          python docs/examples/station_weather/run.py build/components/libtimeseriesprovider-component.so > example.txt
+          diff docs/examples/station_weather/expected.txt example.txt
+
       - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.name }}

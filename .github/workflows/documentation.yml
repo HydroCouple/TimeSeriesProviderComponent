@@ -1,0 +1,97 @@
+name: Documentation
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "src/**", ".github/workflows/documentation.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["docs/**", "src/**", ".github/workflows/documentation.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Doxygen 1.17.0
+        run: |
+          DOXYGEN_VERSION=1.17.0
+          DOXYGEN_SHA256=75419ef4f446fc1c24ef12514b574e66e898ee6f527c6ae2ad84f91a905823c2
+          # Doxygen release TAGS use underscores (Release_1_17_0) while the
+          # asset filename uses dots (doxygen-1.17.0.linux.bin.tar.gz).
+          DOXYGEN_TAG="Release_${DOXYGEN_VERSION//./_}"
+          wget -q "https://github.com/doxygen/doxygen/releases/download/${DOXYGEN_TAG}/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz"
+          echo "${DOXYGEN_SHA256}  doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz" | sha256sum --check
+          tar -xzf doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz
+          sudo mv doxygen-${DOXYGEN_VERSION}/bin/doxygen /usr/local/bin/doxygen
+          doxygen --version
+
+      - name: Build
+        working-directory: docs
+        run: |
+          set -o pipefail
+          doxygen Doxyfile 2>&1 | tee doxygen.log
+
+      - name: Fail on Doxygen warnings
+        # The site builds without warnings, so any warning fails. A notice about a
+        # setting this Doxygen does not know ("warning: Tag '...'") describes the
+        # program, not the pages.
+        working-directory: docs
+        run: |
+          if grep "warning:" doxygen.log | grep -v "^warning: Tag '"; then
+            echo "::error::Doxygen reported warnings (see above)"
+            exit 1
+          fi
+
+      - name: Archive Doxygen docs
+        # Doxygen can generate names such as functions_:.html. Transfer one
+        # archive because upload-artifact rejects colons in individual paths.
+        run: tar -czf doxygen-docs.tar.gz -C docs/html .
+
+      - name: Upload Doxygen docs artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: doxygen-docs
+          path: doxygen-docs.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  # Pages must have "GitHub Actions" as its source in the repository's settings.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Download Doxygen docs artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: doxygen-docs
+      - name: Unpack the manual
+        run: mkdir site && tar -xzf doxygen-docs.tar.gz -C site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
